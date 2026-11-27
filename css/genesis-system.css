@@ -3211,3 +3211,9 @@ input::placeholder,textarea::placeholder{color:var(--g-quiet)!important;opacity:
 #previewFrame[data-stage-msg]:not([data-stage-msg="none"]) .preview-hint { opacity: 0; transition: opacity .2s; }
 /* chips: only what needs attention; "Good" and "Measuring" are noise */
 .ux-chip[data-tone="good"], .ux-chip[data-tone="idle"] { display: none; }
+
+/* Obsidian gold: default look (warm near-black surfaces, champagne-gold accent). Other accents and atmospheres still work. */
+:root[data-theme="dark"][data-style="atelier"]{--g-canvas:#0C0B0A;--g-shell:#13110E;--g-panel:#181510;--g-raised:#221E17;--g-border:#332D22}
+:root[data-theme="light"][data-style="atelier"]{--g-canvas:#F6F3EE;--g-shell:#FBF9F5;--g-panel:#FFFFFF;--g-raised:#EFEAE1;--g-border:#DDD5C7}
+:root[data-theme="dark"][data-accent="violet"]{--g-brand:#D4B06A;--g-action:#8F6B1F;--border-accent:rgba(212,176,106,.6)}
+:root[data-theme="light"][data-accent="violet"]{--g-brand:#8C6A1E;--g-action:#8C6A1E}

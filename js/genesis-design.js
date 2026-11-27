@@ -34,7 +34,7 @@
  <strong style="font-size:12px">Appearance</strong><div class="g-theme-row" role="group" aria-label="Appearance">
  <button class="g-theme-choice" data-g-mode="system" aria-pressed="false">System</button><button class="g-theme-choice" data-g-mode="dark" aria-pressed="false">Dark</button><button class="g-theme-choice" data-g-mode="light" aria-pressed="false">Light</button></div>
  <strong style="font-size:12px">Accent colour</strong><div class="g-theme-row" role="group" aria-label="Accent colour">
- <button class="g-theme-choice" data-g-accent="violet"><i class="g-swatch" style="background:#9A7BFF"></i>Violet</button>
+ <button class="g-theme-choice" data-g-accent="violet"><i class="g-swatch" style="background:#D4B06A"></i>Gold</button>
  <button class="g-theme-choice" data-g-accent="cyan"><i class="g-swatch" style="background:#46D9E8"></i>Cyan</button>
  <button class="g-theme-choice" data-g-accent="blue"><i class="g-swatch" style="background:#76A9FF"></i>Blue</button>
  <button class="g-theme-choice" data-g-accent="rose"><i class="g-swatch" style="background:#F28AA8"></i>Rose</button>
