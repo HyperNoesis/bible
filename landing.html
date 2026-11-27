@@ -19,7 +19,7 @@
   <div class="lp-wrap lp-top-in">
     <a class="e-brand" href="landing.html" aria-label="Genesis home"><img src="assets/logo-mark.png" alt="">Genesis</a>
     <nav class="lp-nav" aria-label="Page">
-      <a href="#rooms">Rooms</a><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#pilot">Join the pilot</a>
+      <a href="#rooms">Rooms</a><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#pilot">Early access</a>
     </nav>
     <div class="lp-top-act">
       <a class="g-btn g-btn--quiet lp-signin" href="auth.html">Sign in</a>
@@ -42,7 +42,7 @@
         </div>
         <ul class="lp-assure" aria-label="What to expect">
           <li>Free to try</li>
-          <li>Camera and mic start only when you choose Start camera, or explicitly opt into auto-start</li>
+          <li>Nothing to install</li>
           <li>Recordings stay on your device</li>
         </ul>
       </div>
@@ -73,7 +73,7 @@
       <header class="lp-sec-head">
         <p class="lp-kicker">How it works</p>
         <h2 id="how-title">Three steps to your first recording</h2>
-        <p class="lp-sub">Genesis explains camera and microphone access before you start. Optional auto-start is off by default and requires a separate opt-in.</p>
+        <p class="lp-sub">Pick. Frame. Record.</p>
       </header>
       <ol class="lp-steps">
         <li>
@@ -86,7 +86,7 @@
           <span class="lp-step-n" aria-hidden="true">02</span>
           <div class="lp-step-img" style="background-image:url(assets/environments/scene-premium-talkshow.jpg)" role="img" aria-label="A talk show set"></div>
           <h3>Find your frame</h3>
-          <p>Start your camera, check the light and your microphone, and step in.</p>
+          <p>Start your camera and step in.</p>
         </li>
         <li>
           <span class="lp-step-n" aria-hidden="true">03</span>
@@ -178,18 +178,21 @@
     </div>
   </section>
 
-  <!-- ============ PILOT + PRICE ============ -->
+  <!-- ============ EARLY ACCESS ============ -->
   <section class="lp-sec lp-sec--alt" id="pilot" aria-labelledby="pilot-title">
     <div class="lp-wrap lp-pilot">
       <div>
-        <p class="lp-kicker">Join the pilot</p>
-        <h2 id="pilot-title">Help us make it better</h2>
-        <p class="lp-sub">We are looking for creators, teachers, churches and small businesses to use Genesis for real and tell us what breaks. It is free during the pilot, and your recordings stay yours either way.</p>
+        <p class="lp-kicker">Early access</p>
+        <h2 id="pilot-title">Be one of the first in.</h2>
+        <p class="lp-sub">Creators, teachers, churches, small businesses. Free while we build it, and your recordings stay yours.</p>
         <p class="lp-small" id="pricing">Paid plans will be announced here before anything is charged.</p>
         <a id="payBtn" class="g-btn g-btn--secondary" href="#pilot" hidden>Upgrade</a>
       </div>
       <div>
-        <div id="pilotOff" class="e-note" hidden>Pilot sign-up is not open yet. Check back soon, or open Studio as a guest in the meantime.</div>
+        <div id="pilotOff" hidden>
+          <button type="button" class="g-btn g-btn--primary" id="pilotSoonBtn" aria-controls="pilotSoon" aria-expanded="false">Join early access</button>
+          <div class="e-note" id="pilotSoon" role="status" hidden style="margin-top:12px;"><b>Coming soon.</b> Early access opens shortly. The studio is open now if you want a look.</div>
+        </div>
         <form id="pilotForm" class="lp-form" hidden>
           <div class="g-field"><label for="pName">Your name</label><input class="g-input" id="pName" type="text" autocomplete="name" required></div>
           <div class="g-field"><label for="pUse">What will you use it for?</label><select class="g-select" id="pUse"><option>Live streaming</option><option>Teaching or lessons</option><option>Church or community</option><option>Business videos</option><option>Podcast or interviews</option><option>Something else</option></select></div>
@@ -222,6 +225,7 @@
 
 <script src="js/config.js"></script><script src="js/icons.js"></script><script src="js/landing.js"></script>
 <script>(function(){var ic=window.VS&&window.VS.icon;if(ic)document.querySelectorAll('[data-ic]').forEach(function(e){e.innerHTML=ic(e.dataset.ic,22)});})();</script>
+<script>(function(){var b=document.getElementById('pilotSoonBtn'),m=document.getElementById('pilotSoon');if(b&&m)b.addEventListener('click',function(){m.hidden=false;b.setAttribute('aria-expanded','true');});})();</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script src="js/genesis-design.js"></script>
 </body></html>

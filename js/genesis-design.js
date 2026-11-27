@@ -41,7 +41,7 @@
  <button class="g-theme-choice" data-g-accent="emerald"><i class="g-swatch" style="background:#53D6A0"></i>Emerald</button>
  <button class="g-theme-choice" data-g-accent="amber"><i class="g-swatch" style="background:#F0B77A"></i>Amber</button></div>
  <strong style="font-size:12px">Workspace density</strong><div class="g-theme-row" role="group" aria-label="Workspace density"><button class="g-theme-choice" data-g-density="beginner" title="Larger controls and more guidance">Beginner</button><button class="g-theme-choice" data-g-density="creator" title="Balanced tools and spacing">Creator</button><button class="g-theme-choice" data-g-density="professional" title="Compact controls and expanded advanced options">Professional</button></div>
- <p style="margin:8px 0 0">Appearance and density change the interface, never your recordings or scene assets.</p>`;
+ <p style="margin:8px 0 0">Appearance and density change the interface.</p>`;
  const launch=document.createElement('button');launch.className='g-theme-launch';launch.type='button';launch.innerHTML=window.VS&&window.VS.icon?window.VS.icon('palette',18):'◐';launch.setAttribute('aria-label','Open appearance settings');launch.setAttribute('aria-expanded','false');launch.setAttribute('aria-controls',panel.id);
  document.body.append(panel);
  const studioTopbar=document.querySelector('#studioShell .studio-topbar');
@@ -56,4 +56,15 @@
  document.addEventListener('click',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!launch.contains(e.target)){panel.hidden=true;launch.setAttribute('aria-expanded','false')}});
  if(window.matchMedia){const mq=window.matchMedia('(prefers-color-scheme: dark)');mq.addEventListener?.('change',()=>{if(state.mode==='system')apply()})}
  apply();renderChoices();
+})();
+
+/* Quiet start screen: before the camera is on, the stage shows the Start Camera button and nothing else.
+ * The wording in app.js is left alone. This only hides the default explainer lines; any real error text stays visible. */
+(()=>{'use strict';
+ const ov=document.getElementById('previewOverlay');if(!ov)return;
+ const st=document.createElement('style');st.textContent='#previewEnvLink{display:none!important}.g-quiet{display:none!important}';document.head.appendChild(st);
+ const DEFAULT=/ready when you are|start your camera to preview|nothing is recorded|pre-selected for this device|\b(fast|balanced|quality) mode\b|microphone/i;
+ const run=()=>['overlayTitle','overlaySub'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle('g-quiet',DEFAULT.test(el.textContent||''))});
+ if(window.MutationObserver)new MutationObserver(run).observe(ov,{subtree:true,childList:true,characterData:true});
+ run();
 })();
